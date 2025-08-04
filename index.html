@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Mangás</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Gerenciador de Mangás</h1>
+
+    <div>
+        <input type="text" id="manga-input" placeholder="Digite o nome do mangá">
+        <button id="add-button">Adicionar</button>
+    </div>
+
+    <div class="organize-container">
+        <div class="sort-options">
+            <label for="sort-by">Ordenar por:</label>
+            <select id="sort-by">
+                <option value="titulo-asc">Título (A-Z)</option>
+                <option value="titulo-desc">Título (Z-A)</option>
+                <option value="capitulos-asc">Capítulos (Crescente)</option>
+                <option value="capitulos-desc">Capítulos (Decrescente)</option>
+            </select>
+        </div>
+        <div class="filter-options">
+            <label>Filtrar por Gênero:</label>
+            <div id="filter-tags-container">
+                </div>
+        </div>
+    </div>
+    
+    <h2>Minha Lista de Mangás</h2>
+    <ul id="manga-list">
+        </ul>
+
+    <div id="manga-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <div class="modal-info">
+                <img id="modal-image" src="" alt="Capa do mangá">
+                <div class="modal-text">
+                    <div id="view-mode">
+                        <h3 id="modal-title-view"></h3>
+                        <div class="info-details">
+                            <p id="modal-genres-view" class="info-field">Gênero(s): <span></span></p>
+                            <p id="modal-chapters-view" class="info-field">Capítulos: <span></span></p>
+                            <p id="modal-alt-names-view" class="info-field info-alt-names">Nomes Alternativos: <span></span></p>
+                        </div>
+                        <p id="modal-description-view"></p>
+                        <button id="edit-btn">Editar</button>
+                    </div>
+
+                    <div id="edit-mode" class="hidden">
+                        <input type="text" id="modal-title-edit" class="modal-input" placeholder="Título">
+                        <input type="text" id="modal-genres-edit" class="modal-input" placeholder="Gêneros (separar por vírgula)">
+                        <input type="number" id="modal-chapters-edit" class="modal-input" placeholder="Capítulos">
+                        <input type="text" id="modal-alt-names-edit" class="modal-input" placeholder="Nomes alternativos (separar por vírgula)">
+                        <textarea id="modal-description-edit" class="modal-textarea" placeholder="Descrição"></textarea>
+                        <button id="save-edit-btn">Salvar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

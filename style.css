@@ -1,0 +1,396 @@
+:root {
+    --bg-color: #121212;
+    --card-bg-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --subtle-text-color: #aaaaaa;
+    --border-color: #333333;
+    --primary-color: #3498db;
+    --edit-color: #f1c40f;
+    --save-color: #2ecc71;
+    --remove-color: #e74c3c;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+h2 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-top: 40px;
+}
+
+div {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    flex-grow: 1;
+    min-width: 250px;
+    box-sizing: border-box;
+    transition: all 0.2s ease-in-out;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    width: auto;
+}
+
+button:hover {
+    background-color: #2980b9;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+li.manga-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--card-bg-color);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    width: 200px;
+    text-align: center;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    position: relative;
+    cursor: pointer;
+}
+
+li.manga-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+li.manga-item img {
+    width: 170px;
+    height: 255px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+
+li.manga-item .manga-nome {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    padding: 0 5px;
+}
+
+.remover-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--remove-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+li.manga-item:hover .remover-btn {
+    opacity: 1;
+}
+
+/* Estilos para a nova área de organização */
+.organize-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 800px;
+    margin: 20px auto;
+    background-color: var(--card-bg-color);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    gap: 20px;
+}
+
+.sort-options, .filter-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: var(--subtle-text-color);
+    font-weight: 600;
+}
+
+select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+#filter-tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-tag {
+    background-color: var(--border-color);
+    color: var(--subtle-text-color);
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.filter-tag:hover {
+    background-color: var(--subtle-text-color);
+    color: white;
+}
+
+.filter-tag.selected {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+}
+
+/* Estilos do Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.3s;
+    z-index: 1000;
+}
+
+.modal-overlay.show-modal {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    padding: 40px;
+    border-radius: 12px;
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--subtle-text-color);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--text-color);
+}
+
+.modal-info {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+#modal-image {
+    flex-shrink: 0;
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.modal-text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#view-mode h3 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.info-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.info-field {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+    color: var(--subtle-text-color);
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-right: 5px;
+}
+
+.info-field-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.info-tag {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.info-alt-names {
+    color: var(--subtle-text-color);
+}
+
+#modal-description-view {
+    margin: 0;
+    line-height: 1.7;
+    font-size: 16px;
+    text-align: justify;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+#edit-btn {
+    width: 100%;
+    background-color: var(--edit-color);
+    color: #333;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: auto;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+#edit-btn:hover {
+    background-color: #f39c12;
+}
+
+.modal-input, .modal-textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.modal-textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+#save-edit-btn {
+    width: 100%;
+    background-color: var(--save-color);
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+#save-edit-btn:hover {
+    background-color: #27ae60;
+}
+
+.hidden {
+    display: none;
+}
